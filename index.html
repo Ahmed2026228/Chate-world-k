@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملك الشات - King Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="screen">
+        <div class="auth-box">
+            <h2>👑 نظام الملك</h2>
+            <div id="auth-form">
+                <input type="text" id="user-id" placeholder="اكتب الـ ID الخاص بك">
+                <input type="text" id="user-name" placeholder="اسمك المستعار">
+                <button onclick="handleAuth()">دخول / تسجيل</button>
+            </div>
+            <hr>
+            <button class="king-btn" onclick="activateKing()">تفعيل صلاحية الملك</button>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="screen" style="display:none;">
+        <header>
+            <div class="header-right">
+                <span id="display-name">المستخدم</span>
+            </div>
+            <div class="header-left">
+                <button id="admin-menu-btn" style="display:none;" onclick="toggleAdminPanel()">⚙️ لوحة الملك</button>
+            </div>
+        </header>
+
+        <div id="chat-box"></div>
+
+        <footer>
+            <input type="text" id="msg-input" placeholder="اكتب رسالة...">
+            <button onclick="sendMsg()">إرسال</button>
+        </footer>
+    </div>
+
+    <div id="admin-panel" class="side-panel">
+        <h3>👑 لوحة تحكم الملك</h3>
+        <hr>
+        <div class="admin-group">
+            <label>تحكم في المستخدمين:</label>
+            <input type="text" id="target-id" placeholder="اكتب ID الشخص">
+            <button onclick="kickUser()" style="background: red;">طرد نهائي (Ban)</button>
+            <button onclick="muteUser()" style="background: #555;">كتم / فك كتم</button>
+        </div>
+        <hr>
+        <button onclick="clearChat()" style="background: orange;">مسح كل الرسائل</button>
+        <button onclick="toggleAdminPanel()" style="background: #333;">إغلاق القائمة</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
